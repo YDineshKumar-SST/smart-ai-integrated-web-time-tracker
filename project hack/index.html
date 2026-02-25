@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow - AI Productivity Suite</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* Professional Modern Design */
+        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #1e293b; }
+        
+        body[data-theme="light"] {
+            background: linear-gradient(135deg, #808080 0%, #696969 50%, #555555 100%) !important;
+        }
+
+        /* Coding Nav Controls Styling */
+        .coding-nav-controls {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .coding-input-section {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .coding-input-section input {
+            flex: 1;
+            min-width: 150px;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: white;
+            font-size: 13px;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s ease;
+        }
+
+        .coding-input-section input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .coding-input-section input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 10px rgba(100, 200, 255, 0.3);
+        }
+
+        .btn-add-coding {
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-family: 'Courier New', monospace;
+        }
+
+        .btn-add-coding:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-add-coding:active {
+            transform: translateY(0);
+        }
+
+        /* Coding Nav Buttons */
+        .coding-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .code-btn {
+            position: relative;
+            padding: 10px 14px;
+            background: linear-gradient(135deg, rgba(100, 200, 255, 0.1) 0%, rgba(150, 100, 255, 0.1) 100%);
+            border: 1px solid rgba(100, 200, 255, 0.3);
+            border-radius: 6px;
+            color: #a3e3ff;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+            overflow: hidden;
+        }
+
+        .code-btn:hover {
+            background: linear-gradient(135deg, rgba(100, 200, 255, 0.2) 0%, rgba(150, 100, 255, 0.2) 100%);
+            border-color: rgba(100, 200, 255, 0.6);
+            box-shadow: 0 0 12px rgba(100, 200, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .code-btn:active {
+            transform: translateY(0);
+        }
+
+        .code-btn span {
+            color: #fbbf24;
+            font-weight: 700;
+        }
+
+        .delete-coding-btn {
+            position: absolute;
+            top: 2px;
+            right: 4px;
+            width: 18px;
+            height: 18px;
+            background: rgba(239, 68, 68, 0.3);
+            border: 1px solid rgba(239, 68, 68, 0.6);
+            color: #ff6b6b;
+            border-radius: 3px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.2s ease;
+            line-height: 1;
+        }
+
+        .code-btn:hover .delete-coding-btn {
+            opacity: 1;
+        }
+
+        .delete-coding-btn:hover {
+            background: rgba(239, 68, 68, 0.6);
+            border-color: #ff6b6b;
+            transform: scale(1.15);
+        }
+
+        .btn-custom {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(236, 72, 153, 0.15) 100%);
+            border-color: rgba(168, 85, 247, 0.4);
+            color: #d8b4fe;
+            padding-right: 24px;
+        }
+
+        .btn-custom:hover {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.25) 0%, rgba(236, 72, 153, 0.25) 100%);
+            border-color: rgba(168, 85, 247, 0.7);
+        }
+
+        .btn-custom span {
+            color: #fbbf24;
+        }
+
+        .btn-git {
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.3) 0%, rgba(50, 50, 50, 0.3) 100%);
+            border-color: rgba(100, 100, 100, 0.4);
+        }
+
+        .btn-stack {
+            background: linear-gradient(135deg, rgba(183, 102, 102, 0.15) 0%, rgba(139, 69, 19, 0.15) 100%);
+            border-color: rgba(183, 102, 102, 0.4);
+        }
+
+        .btn-py {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(34, 197, 94, 0.15) 100%);
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-js {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.15) 0%, rgba(239, 68, 68, 0.1) 100%);
+            border-color: rgba(251, 191, 36, 0.4);
+        }
+
+        .btn-cpp {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(59, 130, 246, 0.15) 100%);
+            border-color: rgba(139, 92, 246, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .coding-input-section {
+                flex-direction: column;
+            }
+
+            .coding-input-section input {
+                width: 100%;
+            }
+
+            .btn-add-coding {
+                width: 100%;
+            }
+
+            .coding-nav {
+                gap: 6px;
+            }
+
+            .code-btn {
+                font-size: 11px;
+                padding: 8px 10px;
+            }
+        }
+
+        /* Website Stats Styling */
+        .website-stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .website-stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(100, 200, 255, 0.3);
+            border-radius: 12px;
+            padding: 18px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        .website-stat-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(100, 200, 255, 0.6);
+            box-shadow: 0 8px 25px rgba(100, 200, 255, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(100, 200, 255, 0.2);
+        }
+
+        .stat-name {
+            color: #a3e3ff;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .stat-time {
+            color: #fbbf24;
+            font-weight: 700;
+            font-size: 16px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .stat-details {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .stat-visits, .stat-avg {
+            font-family: 'Courier New', monospace;
+        }
+
+        .stat-last {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.5);
+            font-style: italic;
+        }
+
+        .no-stats {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px dashed rgba(100, 200, 255, 0.2);
+            border-radius: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 15px;
+        }
+        
+        /* extension tracker styling */
+        #extList div {
+            margin-bottom: 6px;
+            color: #fff;
+        }
+        #extBlockedList, #extGoalDisplay {
+            font-weight: 700;
+        }
+        #extChart {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(100,200,255,0.3);
+            border-radius: 8px;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .website-stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== PROFESSIONAL ENHANCEMENTS ===== */
+        
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h2>🤖 AI Assistant</h2>
+            </div>
+            <div style="display: flex; align-items: center;">
+                <div class="user-info">
+                    <div class="avatar">👤</div>
+                    <div class="name" id="userNameDisplay">Loading...</div>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+    <button id="themeToggle" class="theme-toggle" title="Toggle dark/light mode">🌙</button>
+
+            </div>
+        </div>
+        <div class="ai-analysis-box">
+ <div class="settings-section">
+                            <div class="section-title">🎯 Your Aim</div>
+                            <div class="meta-actions">
+                                <input type="text" id="userAim" placeholder="e.g., Boost productivity, Learn coding, Stay healthy..." style="flex:1; min-height: 40px;">
+                                <button id="extSetAim" style="flex: 0 0 auto; padding: 11px 18px;">Save Aim</button>
+                            </div>
+                            <div class="meta-row">
+                                <label>Current Aim:</label>
+                                <div id="currentAimDisplay" class="goal-display">Not set</div>
+                            </div>
+                        </div>
+        </div>
+
+       
+
+        <div class="settings-section">
+            <div class="ai-header">
+                <h3>🤖 AI Analysis & Suggestions</h3>
+                <button id="analyzeBtn" class="analyze-btn" onclick="runAIAnalysis()">Analyze</button>
+                <button id="apiKeyBtn" class="analyze-btn" onclick="showApiKeySettings()">🔑 AI API Key</button>
+            </div>
+            <div id="aiChat" class="ai-chat-messages"></div>
+            <div class="ai-input-group">
+                <input type="text" id="aiMessageInput" placeholder="Ask AI about your progress..." onkeypress="handleAIInput(event)">
+                <button onclick="sendAIMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+    <div style="margin-top: 40px; margin-bottom: 30px;">
+            <section id="extPanel" class="ext-panel">
+                <div class="ext-panel-header">
+                    <h3>🔌 Tracker Pro Extension</h3>
+                    <div class="ext-controls">
+                        <button id="extRefresh" title="Refresh">⟳</button>
+                        <span id="extLastSync" class="ext-last-sync">—</span>
+                    </div>
+                </div>
+
+                <div id="extWarning" class="ext-warning">(requires extension context)</div>
+
+                <div class="ext-grid">
+                    <div class="ext-card ext-stats">
+                       
+                        <div class="settings-section">
+                            <div class="section-title">📊 Daily Usage</div>
+                             <h4>Top Sites</h4>
+                        <canvas id="extChart" width="320" height="140"></canvas>
+                        <div class="ext-carousel-wrapper">
+                            <button id="extListPrev" class="carousel-btn prev" title="Previous">❮</button>
+                            <div id="extList" class="ext-list" style="flex:1;overflow:hidden;"></div>
+                            <button id="extListNext" class="carousel-btn next" title="Next">❯</button>
+                        </div>
+                        </div>
+
+                    </div>
+
+                    <div class="ext-card ext-meta">
+                        <div class="settings-header">
+                            <h4>⚙️ Settings & Blocks</h4>
+                        </div>
+                        
+                        <div class="settings-section">
+                            <div class="section-title">🚫 Blocked Sites</div>
+                            <div class="meta-row">
+                                <label>Currently blocked:</label>
+                                <div id="extBlockedList" class="blocked-list">None</div>
+                            </div>
+                            <div class="meta-actions">
+                                <input type="text" id="extBlockInput" placeholder="Enter site to block (e.g. youtube.com)">
+                                <button id="extAddBlock">Add</button>
+                            </div>
+                        </div>
+
+                       
+
+                        
+                        
+
+                        <div class="settings-section">
+                            <div class="section-title">⚡ Actions</div>
+                            <div class="meta-actions">
+                                <button id="extReset" class="btn-danger" style="flex:1;">Reset Today</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <pre id="extDebug" class="ext-debug" style="display:none;margin-top:10px;color:#dff4ff;background:#001826;padding:10px;border-radius:6px;overflow:auto;max-height:180px;"></pre>
+            </section>
+        </div>
+    
+    <div class="app-container">
+       
+ 
+        <canvas id="pipCanvas" width="280" height="120" style="display:none; background: #001a66;"></canvas>
+        <video id="pipVideo" autoplay muted style="display:none;"></video>
+
+        <header style="text-align: center; margin-bottom: 20px;">
+            <h1 style="color: white;">FocusFlow</h1>
+            <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem;">Task Manager & Time Tracker</p>
+        </header>
+
+
+     
+
+       
+
+        <div class="dev-terminal">
+            <div class="terminal-header">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+            </div>
+            <div class="custom-nav"></div>
+            <span class="terminal-label">// quick_access_links.json</span>
+            <div class="custom-nav"></div>
+            
+        <div class="input-section">
+            <div class="input-row">
+                <input type="text" id="taskTitle" placeholder="Task description..." maxlength="100" required>
+                <input type="date" id="dueDate" required>
+            </div>
+            <div class="input-row">
+                <select id="priority">
+                    <option value="low">Low Priority</option>
+                    <option value="medium" selected>Medium Priority</option>
+                    <option value="high">High Priority</option>
+                </select>
+                <input type="url" id="taskLink" placeholder="Working Link (Optional)" maxlength="500">
+            </div>
+            <button class="btn-add" onclick="addTaskFromInput()" title="Add a new task">Add Task</button>
+        </div>
+          
+
+           
+    </div>
+     <div class="settings-section">
+
+       <div id="tasksContainer" class="task-list"></div></div>
+
+        <div style="margin-top: 40px; margin-bottom: 30px;">
+            <h3 style="color: white; margin-bottom: 15px;">📊 Website Usage Stats</h3>
+             <div class="settings-section">
+<div id="websiteStatsContainer" class="website-stats-container"></div></div>
+        </div>
+
+    <!-- API Key Modal Popup -->
+    <div id="apiKeyModal" class="api-key-modal hidden">
+        <div class="api-key-modal-backdrop" onclick="hideApiKeySettings()"></div>
+        <div class="api-key-modal-content" role="dialog" aria-modal="true" aria-labelledby="apiKeyTitle">
+            <div class="modal-header">
+                <h2 id="apiKeyTitle">🔑 AI API Key Setup</h2>
+                <button class="modal-close" onclick="hideApiKeySettings()" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                <p>Enter your API key to enable AI analysis & suggestions.</p>
+                <p style="font-size: 12px; color: var(--text-muted); margin-top: 8px;">🔒 Your key is stored <strong>only locally</strong> in your browser. Never shared.</p>
+
+                <div style="margin-top:12px;">
+                    <label style="display:block; font-weight:700; margin-bottom:6px;">Current Status:</label>
+                    <div id="apiKeyStatus" class="goal-display" style="color: #ef4444;">Not configured</div>
+                </div>
+
+                <div class="modal-form" style="margin-top:12px;">
+                    <label for="userApiKey">API Key:</label>
+                    <input type="password" id="userApiKey" placeholder="Paste your Open Router API key" class="modal-input" style="width:100%; padding:8px; margin-top:6px;">
+                </div>
+
+                <div class="api-help" style="margin-top:12px; font-size:13px; color:var(--text-muted);">
+                    <p><strong>Get your API key:</strong></p>
+                    <ul>
+                        <li>🔑 <a href="https://openrouter.ai" target="_blank">Open Router</a></li>
+                        <li>📕 <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI ChatGPT</a></li>
+                        <li>🟦 <a href="https://aistudio.google.com/app/apikey" target="_blank">Google Gemini</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="hideApiKeySettings()">Cancel</button>
+                <button class="btn-save" id="extSetApiKey" onclick="saveApiKey()">Save Key</button>
+            </div>
+        </div>
+    </div>
+      <div class="settings-section">
+            <div class="input-group">
+                <input type="text" id="userInput" placeholder="Ask me anything...">
+                <button id="micBtn" onclick="micBtn()">🎤 Voice</button>
+                <button onclick="askAI()">🔍 Search</button>
+            </div>
+
+            <div id="response">Answer will appear here...</div>
+        </div>
+    <script>
+        // Check if user is logged in, otherwise redirect to login
+        window.addEventListener('load', () => {
+            const userProfile = localStorage.getItem('userProfile');
+            if (!userProfile) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Display user name
+            const profile = JSON.parse(userProfile);
+            const firstName = profile.name.split(' ')[0];
+            document.getElementById('userNameDisplay').textContent = `Welcome, ${firstName}!`;
+        });
+
+        function logout() {
+            localStorage.removeItem('userProfile');
+            window.location.href = '../login.html';
+        }
+
+        // Allow Enter key to send query
+        document.getElementById('userInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                askAI();
+            }
+        });
+        
+    </script>
+    <script src="../script.js"></script>
+</body>
+</html>

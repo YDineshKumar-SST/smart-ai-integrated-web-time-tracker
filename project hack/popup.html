@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tracker Pro</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <h2>Web Time Tracker Pro</h2>
+
+    <canvas id="chart" width="280" height="150"></canvas>
+
+    <div id="list"></div>
+
+    <input type="text" id="blockInput" placeholder="blocksite.com">
+    <button id="addBlock">Block Site</button>
+
+    <input type="number" id="goalInput" placeholder="Daily goal (minutes)">
+    <button id="setGoal">Set Goal</button>
+
+    <button id="darkToggle">Toggle Dark Mode</button>
+    <button id="reset">Reset Today</button>
+
+    <script src="chart.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>
